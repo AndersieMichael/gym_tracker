@@ -1,7 +1,7 @@
 // Offline support: keeps the app and your guide pictures on the phone.
 // Bump VERSION when you change any file so phones pick up the new version (bug fixes: 11.1, 11.2…).
 // Keep the number the same as APP_VERSION.n in index.html.
-const VERSION = 'gym-v23';
+const VERSION = 'gym-v24';
 // Folders in images/: 3d (cut-outs), photos (jpg), videos (tutorials), moves (warm-up / cool-down),
 // grip (drawn pictures), avatars.
 const FILES = [
@@ -23,6 +23,10 @@ const FILES = [
   ...['cat-cow', 'thoracic-rotation', 'hip-hinge', 'high-knees', 'ankle-circles', 'lying-twist', 'quad-stretch', 'hamstring-stretch', 'calf-stretch', 'figure-four', 'hip-flexor-stretch'].map(n => `images/moves/${n}.svg`),
   ...['wrist-curl', 'reverse-wrist-curl'].map(n => `images/grip/${n}.svg`),
   'images/home/good-morning.svg',
+  // no-mat versions (v24)
+  ...['standing-knee-elbow', 'svend-press', 'straight-arm-pullback'].map(n => `images/home/${n}.svg`),
+  ...['high-plank', 'hand-side-plank', 'standing-march'].map(n => `images/core/${n}.svg`),
+  ...['standing-cat-cow', 'standing-t-rotation', 'standing-forward-fold', 'standing-twist', 'standing-figure-four', 'standing-hamstring-stretch', 'standing-hip-flexor'].map(n => `images/moves/${n}.svg`),
   ...['hamster', 'cat', 'mike', 'squidward', 'gigachad', 'dumbbelldore'].map(n => `images/avatars/${n}.jpg`),
 ];
 

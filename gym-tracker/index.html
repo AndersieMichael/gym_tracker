@@ -391,6 +391,7 @@ nav.tabs a.on svg { filter: drop-shadow(0 0 8px rgba(47, 230, 181, .6)); }
 .scan-vals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
 .scan-vals div { display: flex; flex-direction: column; }
 .parts { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px 10px; align-items: center; font-size: 14px; }
+.parts .part-d { display: block; font-weight: 700; }
 /* Stats: class balance bars and the exercise list */
 .bal-row { display: grid; grid-template-columns: 96px 1fr 26px; align-items: center; gap: 10px; width: 100%; background: none; border: 0; padding: 2px 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .bal-name { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; }
@@ -443,9 +444,13 @@ label .field, label input { color: var(--text); }
 
 <script>
 // App version: shown in More. Bump `n` together with VERSION in sw.js on every update.
-const APP_VERSION = { n: 23, date: '2026-11-25' };
+const APP_VERSION = { n: 24, date: '2026-11-27' };
 // What's new, shown in Settings under the version. Add the new version at the top.
 const CHANGELOG = [
+  { n: 24, date: '2026-11-27', groups: [
+    ['🧘 No mat? No problem', ['Home workouts and Core ask “Do you have a mat today?” (a towel or carpet counts). Your last answer is remembered', 'No mat: floor exercises switch to standing or hands-only versions. Floor Crunch → Standing Knee-to-Elbow Crunch, Floor Fly → Standing Svend Press, Pullover → Straight-arm Pullback, Glute Bridge → Good Morning, Plank → High Plank on your hands, Side Plank → on your hand, Dead Bug → Standing Knee Drive', 'The warm-up and cool-down use standing stretches too (only a wall or a step needed)', 'Found a towel after all? Swap back with ⇄ in the workout']],
+    ['🧍 Body parts: up or down?', ['Stats → Body: each body part’s muscle and fat now shows the change since your previous scan (green = more muscle or less fat)', 'Also in each scan’s details', 'New trend charts: Arms, Legs and Torso muscle over all your scans']],
+  ]},
   { n: 23, date: '2026-11-25', groups: [
     ['📤 Share your training', ['“Share my week” on Home makes a picture of your week: classes, workouts, time, sets, streak, records and badges', '“Share” on the finish screen (and in any workout’s details) makes a picture of that workout with your best set per exercise', 'It opens your phone’s share menu: WhatsApp, Instagram, save to gallery and more', 'Body weight, body scans and BMI are never on the pictures']],
     ['👥 Compare with friends', ['Every shared message now has a compare link. A friend taps it (or pastes the whole message in Profile → Friends) and sees “You vs them” for the same week', 'Profile → Friends: a board with you and all your friends, ranked on workouts, time, sets, classes, streak, plank, run or lifts, for this week or last week', 'Lifts only compare barbell and dumbbell exercises you both did; machines differ between gyms', 'No account and no server: the numbers travel inside the link. Only a summary is shared, never your body weight or scans']],
@@ -609,16 +614,16 @@ const PLANS = [
       alt: { id: 'push-up', name: 'Push-ups', img: 'push-up-3d.webp', bw: true, muscles: ['Chest', 'Triceps', 'Front delts'], sets: 3, reps: 'max', tip: 'Body in one straight line. Lower your chest close to the floor. Too hard? Do them with your knees on the floor.' } },
     { id: 'pec-deck-fly', name: 'Pec Deck Fly', img: 'pec-deck-fly-3d.webp', video: 'videos/pec-deck-fly.mp4', muscles: ['Chest'], sets: 3, reps: '12-15', tip: 'Soft elbows. Squeeze the chest in the middle for 1 second.',
       altLabels: HOME_LABELS,
-      alt: { id: 'dumbbell-floor-fly', name: 'Dumbbell Floor Fly', img: 'dumbbell-floor-fly-3d.webp', db: true, light: true, muscles: ['Chest'], sets: 3, reps: '12-15', tip: 'Lie on the floor, slight bend in the elbows. Open your arms until they touch the floor, then squeeze back up.' } },
+      alt: { id: 'dumbbell-floor-fly', matFree: { id: 'svend-press', name: 'Standing Dumbbell Svend Press', img: 'home/svend-press.svg', db: true, light: true, muscles: ['Chest'], sets: 3, reps: '12-15', tip: 'Squeeze one dumbbell between your palms at chest height and push it straight out in front, then back. Keep squeezing hard the whole time.' }, name: 'Dumbbell Floor Fly', img: 'dumbbell-floor-fly-3d.webp', db: true, light: true, muscles: ['Chest'], sets: 3, reps: '12-15', tip: 'Lie on the floor, slight bend in the elbows. Open your arms until they touch the floor, then squeeze back up.' } },
     { id: 'hammer-curl', name: 'Dumbbell Hammer Curl', img: 'hammer-curl-3d.webp', video: 'videos/hammer-curl.mp4', db: true, muscles: ['Biceps', 'Forearms'], sets: 3, reps: '10-12', tip: 'Palms face each other, elbows stay by your sides. Works at the gym and at home.' },
     { id: 'ab-crunch-machine', name: 'Machine Ab Crunch', img: 'ab-crunch-machine-3d.webp', video: 'videos/ab-crunch-machine.mp4', muscles: ['Abs'], sets: 3, reps: '15', tip: 'Curl your spine and breathe out as you crunch. Don\'t pull with the arms.',
       altLabels: HOME_LABELS,
-      alt: { id: 'floor-crunch', name: 'Floor Crunch', img: 'floor-crunch-3d.webp', bw: true, muscles: ['Abs'], sets: 3, reps: '15-20', tip: 'Knees bent, hands lightly behind your head. Lift your shoulders off the floor and breathe out.' } },
+      alt: { id: 'floor-crunch', matFree: { id: 'standing-knee-elbow', name: 'Standing Knee-to-Elbow Crunch', img: 'home/standing-knee-elbow.svg', bw: true, muscles: ['Abs', 'Obliques'], sets: 3, reps: '12 / side', tip: 'Hands lightly behind your head. Lift one knee and bring the opposite elbow down to meet it, squeezing your belly. Switch sides each rep.' }, name: 'Floor Crunch', img: 'floor-crunch-3d.webp', bw: true, muscles: ['Abs'], sets: 3, reps: '15-20', tip: 'Knees bent, hands lightly behind your head. Lift your shoulders off the floor and breathe out.' } },
   ]},
   { id: 'back', name: 'Back Day', short: 'BAC', group: 'back', modes: ['🏋️ Gym', '🏠 Home'], homeName: 'Back Day · Home', exercises: [
     { id: 'lat-pulldown', name: 'Lat Pulldown', img: 'lat-pulldown-3d.webp', video: 'videos/lat-pulldown.mp4', muscles: ['Lats', 'Biceps'], sets: 3, reps: '10-12', tip: 'Pull the bar to your upper chest. Chest up, don\'t lean far back.',
       altLabels: HOME_LABELS,
-      alt: { id: 'dumbbell-pullover', name: 'Dumbbell Pullover', img: 'dumbbell-pullover-3d.webp', db: true, muscles: ['Lats', 'Chest'], sets: 3, reps: '10-12', tip: 'Lie on the floor holding one dumbbell with both hands. Lower it behind your head, then pull it back over your chest.' } },
+      alt: { id: 'dumbbell-pullover', matFree: { id: 'straight-arm-pullback', name: 'Bent-over Straight-arm Pullback', img: 'home/straight-arm-pullback.svg', db: true, light: true, muscles: ['Lats', 'Rear delts'], sets: 3, reps: '12-15', tip: 'Hinge forward with a flat back, arms hanging straight down. Sweep the dumbbells back to your hips with straight arms and squeeze your back.' }, name: 'Dumbbell Pullover', img: 'dumbbell-pullover-3d.webp', db: true, muscles: ['Lats', 'Chest'], sets: 3, reps: '10-12', tip: 'Lie on the floor holding one dumbbell with both hands. Lower it behind your head, then pull it back over your chest.' } },
     { id: 'seated-cable-row', name: 'Seated Cable Row', img: 'seated-cable-row-3d.webp', video: 'videos/seated-cable-row.mp4', muscles: ['Mid back', 'Lats'], sets: 3, reps: '10-12', tip: 'Straight back, pull to your belly, squeeze the shoulder blades.',
       altLabels: HOME_LABELS,
       alt: { id: 'one-arm-dumbbell-row', name: 'One-arm Dumbbell Row', img: 'one-arm-dumbbell-row-3d.webp', db: true, muscles: ['Mid back', 'Lats'], sets: 3, reps: '10-12 / arm', tip: 'One hand and knee on the sofa, flat back. Pull the dumbbell to your hip and squeeze.' } },
@@ -654,10 +659,10 @@ const PLANS = [
   // Core: no equipment, so it works at the gym and at home. Add it after any class or on a rest day.
   // holdMax: the hold goal goes up 5 s at a time until here (see holdGoal); sides: timed left, then right
   { id: 'core', name: 'Core', short: 'COR', group: 'core', optional: true, exercises: [
-    { id: 'plank', type: 'hold', bw: true, holdMax: 120, maxTip: '2:00 plank, the top goal! Keep it, or lift one foot to make it harder.', name: 'Plank', img: 'plank-3d.webp', muscles: ['Abs', 'Core', 'Shoulders'], sets: 3, reps: '45-60 s', tip: 'Forearms under your shoulders, body in one straight line from head to heels. Squeeze your glutes and don’t let your hips sag.' },
-    { id: 'side-plank', type: 'hold', bw: true, sides: true, holdMax: 60, maxTip: '1:00 per side, the top goal! Keep it, or lift your top leg to make it harder.', name: 'Side Plank', img: 'side-plank-3d.webp', muscles: ['Obliques', 'Core', 'Hips'], sets: 3, reps: '30-45 s / side', tip: 'Elbow under your shoulder, hips up so your body is one straight line. Too hard? Put your bottom knee down.' },
+    { id: 'plank', matFree: { id: 'high-plank', type: 'hold', bw: true, holdMax: 90, maxTip: '1:30 high plank, the top goal! Keep it there.', name: 'High Plank (on your hands)', img: 'core/high-plank.svg', muscles: ['Abs', 'Core', 'Shoulders'], sets: 3, reps: '30-45 s', tip: 'Hands under your shoulders, arms straight, body in one line from head to heels. Nothing but hands and toes touch the floor, so a hard floor is fine.' }, type: 'hold', bw: true, holdMax: 120, maxTip: '2:00 plank, the top goal! Keep it, or lift one foot to make it harder.', name: 'Plank', img: 'plank-3d.webp', muscles: ['Abs', 'Core', 'Shoulders'], sets: 3, reps: '45-60 s', tip: 'Forearms under your shoulders, body in one straight line from head to heels. Squeeze your glutes and don’t let your hips sag.' },
+    { id: 'side-plank', matFree: { id: 'hand-side-plank', type: 'hold', bw: true, sides: true, holdMax: 45, maxTip: '45 s per side on your hand, the top goal!', name: 'Side Plank on your hand', img: 'core/hand-side-plank.svg', muscles: ['Obliques', 'Core', 'Shoulders'], sets: 3, reps: '20-30 s / side', tip: 'Straight arm, hand under your shoulder, hips up in one line. Only your hand and feet touch the floor.' }, type: 'hold', bw: true, sides: true, holdMax: 60, maxTip: '1:00 per side, the top goal! Keep it, or lift your top leg to make it harder.', name: 'Side Plank', img: 'side-plank-3d.webp', muscles: ['Obliques', 'Core', 'Hips'], sets: 3, reps: '30-45 s / side', tip: 'Elbow under your shoulder, hips up so your body is one straight line. Too hard? Put your bottom knee down.' },
     { id: 'glute-bridge', name: 'Glute Bridge', img: 'glute-bridge-3d.webp', bw: true, muscles: ['Glutes', 'Hamstrings'], sets: 3, reps: '15', tip: 'Push through the heels, squeeze glutes at the top for 1 second.' },
-    { id: 'dead-bug', name: 'Dead Bug', img: 'dead-bug-3d.webp', bw: true, muscles: ['Deep abs', 'Core'], sets: 3, reps: '10 / side', tip: 'On your back, arms up and knees over your hips. Slowly lower the opposite arm and leg while you press your lower back into the floor.' },
+    { id: 'dead-bug', matFree: { id: 'standing-march', name: 'Standing Knee Drive', img: 'core/standing-march.svg', bw: true, muscles: ['Deep abs', 'Hip flexors'], sets: 3, reps: '12 / side', tip: 'Stand tall and brace your belly. Slowly drive one knee up to hip height while the opposite arm swings forward. Don’t lean back.' }, name: 'Dead Bug', img: 'dead-bug-3d.webp', bw: true, muscles: ['Deep abs', 'Core'], sets: 3, reps: '10 / side', tip: 'On your back, arms up and knees over your hips. Slowly lower the opposite arm and leg while you press your lower back into the floor.' },
   ]},
   // Grip: Farmer’s Hold and Dead Hang (moved out of Back Day in v19, so Back Day is shorter), plus forearm work.
   // type 'hold': timed in seconds (t) with the hold timer, plus the weight (w) unless it's bodyweight. Short: add it after any class or on its own.
@@ -724,8 +729,10 @@ const ex = e => Object.assign({}, e, db.overrides[e.id] || {});
 // every exercise in a plan, including the "instead" versions
 // a slot can have up to two "instead" versions: `alt` and `alt2` (a second home option, like Good Morning next to Glute Bridge)
 const options = slot => [slot, slot.alt, slot.alt2].filter(Boolean);
-const optionOf = (slot, id) => options(slot).find(o => o.id === id) || slot;
-const withAlts = list => list.flatMap(options);
+// matFree: the version for a hard floor without a mat (home); swapped in when you say "No mat"
+const withMatFree = list => list.flatMap(o => (o.matFree ? [o, o.matFree] : [o]));
+const optionOf = (slot, id) => withMatFree(options(slot)).find(o => o.id === id) || slot;
+const withAlts = list => [...new Set(withMatFree(list.flatMap(options)))];
 const exName = id => { for (const p of PLANS) for (const e of withAlts(p.exercises)) if (e.id === id) return ex(e).name; return id; };
 // slot = the exercise position in the plan; chosen = the version you picked for it
 // What the kg box means for an exercise, so nobody has to guess "one or both?":
@@ -772,7 +779,7 @@ function carryDown(i) {
   const sets = db.active.exercises[i].sets;
   document.querySelectorAll(`.setrow[data-i="${i}"] input[data-ph]`).forEach(inp => { inp.placeholder = carry(sets, Number(inp.closest('.setrow').dataset.j), inp.dataset.f) || inp.dataset.ph; });
 }
-const slotOf = (p, id) => p.exercises.find(x => options(x).some(o => o.id === id));
+const slotOf = (p, id) => p.exercises.find(x => withMatFree(options(x)).some(o => o.id === id));
 // like slotOf, but an exercise that has left the class (grip moves in old Back Day workouts) is its own slot
 const slotFor = (p, id) => slotOf(p, id) || findEx(id);
 // useAlt()[slot.id]: false = the gym version, true = alt, or alt2's id when you picked the second home option
@@ -910,6 +917,8 @@ function timeSheet(i, j, done = false) {
 const fmtPace = p => { if (!p) return '–'; let mm = Math.floor(p), ss = Math.round((p - mm) * 60); if (ss === 60) { mm++; ss = 0; } return `${mm}:${pad(ss)}`; };
 const exCount = p => `${p.exercises.length} exercise${p.exercises.length === 1 ? '' : 's'}`;
 const findEx = id => { for (const p of PLANS) for (const e of withAlts(p.exercises)) if (e.id === id) return e; };
+// Glute Bridge (Leg Day at home, Core) has no floor-free twin of its own: without a mat it becomes Good Morning
+{ const gm = findEx('good-morning'); for (const p of PLANS) for (const e of p.exercises.flatMap(options)) if (e.id === 'glute-bridge') e.matFree = gm; }
 const targetText = e => (isCardio(e) ? esc(e.reps) : e.reps === 'max' ? `${esc(e.sets)} × max reps` : `${esc(e.sets)} × ${esc(e.reps)}`);
 
 // ---------- Home dumbbells ----------
@@ -967,6 +976,7 @@ function dumbbellSheet(onDone, opts = {}) {
         <div class="row" style="margin-top:6px">${step(-0.5)}<input class="field" id="dbHome" inputmode="decimal" value="${homeDb() || ''}" placeholder="e.g. 5" style="font-size:26px;font-weight:800;text-align:center">${step(0.5)}</div></label>
       ${start && gymDb() ? `<div class="muted small">Usual gym weight: <b style="color:var(--text)">${gymDb()} kg</b> · change it in Profile</div>`
         : `<label class="small muted">What you usually lift at the gym with dumbbells (kg, each)<input class="field" id="dbGym" inputmode="decimal" value="${gymDb() || ''}" placeholder="e.g. 10" style="font-size:22px;font-weight:800"></label>`}
+      ${start ? matQuestion() : ''}
       <div class="small" id="dbErr" style="color:var(--amber)"></div>
       <button class="btn primary block" id="dbSave">${start ? '▶ Start workout' : 'Save'}</button>
       <button class="btn block ghost" ${start ? 'data-close' : 'id="dbSkip"'}>${start ? 'Cancel' : 'Skip for now'}</button>
@@ -974,7 +984,8 @@ function dumbbellSheet(onDone, opts = {}) {
   const input = o.querySelector('#dbHome');
   setTimeout(() => { input.focus(); input.select(); }, 50);
   o.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => { input.value = Math.max(0, round1(num(input.value) + Number(b.dataset.step))) || ''; }));
-  const done = () => { db.settings.dbAsked = true; save(); o.remove(); render(); onDone?.(); };
+  if (start) wireMat(o);
+  const done = () => { db.settings.dbAsked = true; save(); o.remove(); render(); onDone?.(!!db.settings.noMat); };
   o.querySelector('#dbSave').addEventListener('click', () => {
     const w = round1(num(input.value));
     if (start && !(w > 0)) { o.querySelector('#dbErr').textContent = 'Enter the weight of your dumbbells to start.'; input.focus(); return; }
@@ -983,6 +994,25 @@ function dumbbellSheet(onDone, opts = {}) {
     done();
   });
   o.querySelector('#dbSkip')?.addEventListener('click', done);
+}
+// "Do you have a mat today?" (home workouts and Core). The last answer is remembered, so it's usually one tap.
+// No mat → floor exercises and warm-up / cool-down moves become standing or hands-only versions.
+const matQuestion = () => `<div><div class="small muted" style="margin-bottom:6px">🧘 Do you have a mat today? A thick towel or carpet counts</div>
+  <div class="seg">${[[false, '✓ Mat or towel'], [true, '✗ No mat']].map(([v, l]) => `<button class="${!!db.settings.noMat === v ? 'on' : ''}" data-nomat="${v}">${l}</button>`).join('')}</div>
+  <div class="muted small" id="matNote" style="margin-top:6px"></div></div>`;
+function wireMat(o) {
+  const note = () => { o.querySelector('#matNote').textContent = db.settings.noMat ? 'Floor exercises become standing or hands-only versions, also in the warm-up and cool-down.' : ''; };
+  o.querySelectorAll('[data-nomat]').forEach(b => b.addEventListener('click', () => { db.settings.noMat = b.dataset.nomat === 'true'; o.querySelectorAll('[data-nomat]').forEach(x => x.classList.toggle('on', x === b)); note(); }));
+  note();
+}
+function matSheet(onDone) {
+  const o = sheet(`<h2 style="margin-top:0">🧘 Core · mat today?</h2>
+    <div class="muted small" style="margin-bottom:12px">Core is all floor work. At the gym there’s usually a mat.</div>
+    ${matQuestion()}
+    <button class="btn primary block" style="margin-top:14px" id="matGo">▶ Start Core</button>
+    <button class="btn block ghost" style="margin-top:8px" data-close>Cancel</button>`);
+  wireMat(o);
+  o.querySelector('#matGo').addEventListener('click', () => { save(); o.remove(); onDone(!!db.settings.noMat); });
 }
 // cardio rows: m = minutes, v = speed (km/h), i = incline (%)
 const km = sets => sets.reduce((a, x) => a + (x.d !== undefined ? num(x.d) : parseTime(x.m) / 60 * num(x.v)), 0);
@@ -1026,7 +1056,19 @@ const MOVES = {
   'calf-stretch': { name: 'Wall Calf Stretch', secs: 30, sides: true, tip: 'Hands on a wall, back leg straight with the heel pressed down.' },
   'figure-four': { name: 'Figure-four Glute Stretch', secs: 30, sides: true, tip: 'On your back, ankle on the other knee. Pull the legs gently towards you.' },
   'hip-flexor-stretch': { name: 'Hip Flexor Stretch', secs: 30, sides: true, tip: 'Half-kneeling lunge. Squeeze the glute of the back leg and shift your hips forward.' },
+  // standing versions for when there's no mat (see MOVE_NO_MAT)
+  'standing-cat-cow': { name: 'Standing Cat-Cow', reps: 10, tip: 'Feet apart, hands on your knees. Round your back up, then let your chest sink forward. Move with your breath.' },
+  'standing-t-rotation': { name: 'Standing T-spine Rotation', reps: 8, sides: true, tip: 'Hinge forward with one hand on your knee. Reach the other arm up to the ceiling and follow it with your eyes.' },
+  'standing-forward-fold': { name: 'Standing Forward Fold', secs: 40, tip: 'Soft knees, let your upper body hang down towards your toes. Relax your neck and breathe slowly.' },
+  'standing-twist': { name: 'Standing Twist', secs: 30, tip: 'Feet apart, arms crossed on your chest. Slowly turn your upper body to one side, then the other. Hips stay facing forward.' },
+  'standing-figure-four': { name: 'Standing Figure-four Stretch', secs: 30, sides: true, tip: 'Hold a wall. Put one ankle on the other knee and sit back a little until you feel it in your glute.' },
+  'standing-hamstring-stretch': { name: 'Standing Hamstring Stretch', secs: 30, sides: true, tip: 'Heel on a low step, leg straight. Hinge forward with a flat back until you feel the back of your leg.' },
+  'standing-hip-flexor': { name: 'Standing Hip Flexor Stretch', secs: 30, sides: true, tip: 'Long lunge stance, back leg straight. Squeeze the back glute and gently push your hips forward.' },
+  'standing-good-morning': { name: 'Good Morning (no weight)', reps: 10, img: 'home/good-morning.svg', tip: 'Hands on your hips. Push your hips back with a flat back, then stand up tall by squeezing your glutes.' },
 };
+// no mat: floor moves → their standing version
+const MOVE_NO_MAT = { 'cat-cow': 'standing-cat-cow', 'thoracic-rotation': 'standing-t-rotation', 'childs-pose': 'standing-forward-fold', 'lying-twist': 'standing-twist',
+  'figure-four': 'standing-figure-four', 'hamstring-stretch': 'standing-hamstring-stretch', 'hip-flexor-stretch': 'standing-hip-flexor', 'glute-bridge': 'standing-good-morning' };
 // what each class needs (Cardio and Running share one routine)
 const ROUTINES = {
   shoulder: { warm: ['arm-circles', 'cross-body-stretch', 'wall-slides', 'arm-swings'], cool: ['cross-body-stretch', 'overhead-triceps-stretch', 'doorway-stretch'] },
@@ -1037,7 +1079,7 @@ const ROUTINES = {
   core: { warm: ['cat-cow', 'hip-circles', 'glute-bridge', 'arm-swings'], cool: ['childs-pose', 'lying-twist', 'hip-flexor-stretch'] },
   grip: { warm: ['arm-circles', 'arm-swings', 'cross-body-stretch', 'wall-slides'], cool: ['overhead-triceps-stretch', 'cross-body-stretch', 'doorway-stretch'] },
 };
-const routine = (planId, kind) => (ROUTINES[planById(planId).group] || ROUTINES.cardio)[kind];
+const routine = (planId, kind, noMat) => (ROUTINES[planById(planId).group] || ROUTINES.cardio)[kind].map(id => (noMat && MOVE_NO_MAT[id]) || id);
 // imgRight: a separate picture for the right side of a two-sided move
 const moveImg = (id, side) => (side === 'Right side' && MOVES[id].imgRight) || MOVES[id].img || `moves/${id}.svg`;
 // rough length in minutes (counted moves take ~3 s per rep)
@@ -1045,8 +1087,8 @@ const routineMins = ids => Math.max(1, Math.round(ids.reduce((t, id) => { const 
 
 // The guided player: one move at a time, a countdown for timed moves, "Done" for counted ones.
 let guide = null;
-function startGuide(kind, planId, onDone) {
-  const steps = routine(planId, kind).flatMap(id => (MOVES[id].sides ? [{ id, side: 'Left side' }, { id, side: 'Right side' }] : [{ id }]));
+function startGuide(kind, planId, onDone, noMat) {
+  const steps = routine(planId, kind, noMat).flatMap(id => (MOVES[id].sides ? [{ id, side: 'Left side' }, { id, side: 'Right side' }] : [{ id }]));
   guide = { kind, steps, i: 0, left: 0, paused: false, onDone, el: document.createElement('div') };
   guide.el.className = 'guide';
   document.body.appendChild(guide.el);
@@ -1546,7 +1588,7 @@ function viewWorkout() {
       // optional warm-up at the start; skip it if you already warmed up
       if (a.warm === 'done') return `<div class="muted small" style="margin:0 0 10px">🔥 Warm-up done ✓</div>`;
       if (a.warm === 'skipped') return '';
-      const ids = routine(a.planId, 'warm');
+      const ids = routine(a.planId, 'warm', a.noMat);
       return `<div class="card warm-card" style="margin-bottom:12px">
         <div class="row between"><b>🔥 Warm-up first?</b><span class="muted small">~${routineMins(ids)} min · ${ids.length} moves</span></div>
         <div class="warm-thumbs">${ids.map(id => photo(moveImg(id))).join('')}</div>
@@ -1557,7 +1599,8 @@ function viewWorkout() {
     ${a.exercises.map((we, i) => {
       const slot = slotFor(p, we.exId), e = ex(optionOf(slot, we.exId)), mt = isMachine(e) ? mtOf(we) : '', prev = lastSetsFor(e.id, mt) || [];
       const nx = !isHold(e) && !isCardio(e) ? recFor(a, e, we).next : null; // next-weight suggestion fills the grey boxes
-      const others = options(slot).filter(o => o.id !== e.id).map(ex);
+      // swaps: the other versions of this slot, plus the no-mat version of the current one
+      const cur = optionOf(slot, we.exId), others = [...options(slot), ...(cur.matFree ? [cur.matFree] : [])].filter((o, k, all) => o.id !== e.id && all.findIndex(x => x.id === o.id) === k).map(ex);
       return `<div class="card wo-ex">
         <div class="top">${photo(e.img, '', true, e.video)}
           <div style="flex:1"><div class="name">${esc(e.name)}</div><div class="small muted">Target <span class="target" data-rec="${i}">${recFor(a, e, we).target}</span></div>
@@ -2090,7 +2133,10 @@ const SCAN_MAIN = [['weight', 'Body weight', 'kg'], ['fatPct', 'Body fat', '%', 
   ['bmi', 'BMI', '', true], ['visceral', 'Visceral fat', '', true], ['whr', 'Waist-hip ratio', '', true], ['bmr', 'BMR', 'kcal', false],
   ['bodyAge', 'Body age', 'yrs', true], ['otherPct', 'Other', '%'], ['score', 'Score', 'BCM', false]];
 const SCAN_PARTS = [['rArm', 'Right arm'], ['lArm', 'Left arm'], ['torso', 'Torso'], ['rLeg', 'Right leg'], ['lLeg', 'Left leg']];
-const SCAN_TRENDS = ['fatPct', 'musclePct', 'fatMass', 'visceral', 'bmi', 'bmr', 'bodyAge', 'weight'];
+const SCAN_TRENDS = ['fatPct', 'musclePct', 'fatMass', 'visceral', 'bmi', 'bmr', 'bodyAge', 'weight', 'armsM', 'legsM', 'torsoM'];
+// body part muscle trends: both arms / both legs added up, or the torso
+const PART_TRENDS = { armsM: ['Both arms', ['rArmM', 'lArmM']], legsM: ['Both legs', ['rLegM', 'lLegM']], torsoM: ['Torso', ['torsoM']] };
+const scanVal = (s, k) => { const p = PART_TRENDS[k]; if (!p) return s[k]; return p[1].every(x => s[x] != null) ? round1(p[1].reduce((t, x) => t + num(s[x]), 0)) : null; };
 const scanLabel = k => SCAN_MAIN.find(x => x[0] === k);
 const scansSorted = () => db.scans.slice().sort((a, b) => a.date.localeCompare(b.date));
 // Which body part is behind: the one that gained the least muscle between your last two scans.
@@ -2304,7 +2350,7 @@ function scanDetail(id) {
   const o = sheet(`<h2 style="margin-top:0">🧍 Scan · ${fmtDay(s.date, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}</h2>
     ${s.img ? '<button class="photo" data-scanimg style="height:180px;width:100%;border:0;border-radius:16px;background:#0b1640;margin-bottom:12px"></button>' : ''}
     <div class="scan-vals">${SCAN_MAIN.filter(([k]) => s[k] != null).map(([k, l, u]) => `<div><span class="muted small">${l}</span><b>${s[k]}${u ? ` ${u}` : ''}</b></div>`).join('')}</div>
-    ${partsTable(s)}
+    ${partsTable(s, scanBefore(s))}
     <div class="stack" style="margin-top:14px">
       <button class="btn block" data-sedit>✏️ Edit numbers</button>
       <button class="btn block ghost danger" data-sdel>Delete scan</button>
@@ -2314,9 +2360,19 @@ function scanDetail(id) {
   o.querySelector('[data-sedit]').addEventListener('click', () => { o.remove(); scanForm({ edit: s }); });
   o.querySelector('[data-sdel]').addEventListener('click', () => { if (!confirm('Delete this scan?')) return; db.scans = db.scans.filter(x => x.id !== id); if (s.img) delImage(s.img); save(); o.remove(); render(); });
 }
-const partsTable = s => SCAN_PARTS.some(([k]) => s[k + 'M'] != null) ? `<div class="parts" style="margin-top:12px">
+// per body part: muscle and fat, with the change since the previous scan (muscle up = green, fat down = green)
+const partDelta = (s, prev, k, lowerBetter) => {
+  if (!prev || s[k] == null || prev[k] == null) return '';
+  const d = round1(s[k] - prev[k]);
+  if (!d) return '<span class="muted small part-d">· same</span>';
+  return `<span class="small part-d" style="color:${(d < 0) === lowerBetter ? 'var(--accent)' : 'var(--coral)'}">${d > 0 ? '▲ +' : '▼ '}${d}</span>`;
+};
+const partsTable = (s, prev) => SCAN_PARTS.some(([k]) => s[k + 'M'] != null) ? `<div class="parts" style="margin-top:12px">
     <div class="muted small">Body part</div><div class="muted small">💪 Muscle</div><div class="muted small">💧 Fat</div>
-    ${SCAN_PARTS.map(([k, l]) => `<div>${l}</div><b>${s[k + 'M'] ?? '–'} kg</b><b>${s[k + 'F'] ?? '–'} kg</b>`).join('')}</div>` : '';
+    ${SCAN_PARTS.map(([k, l]) => `<div>${l}</div><b>${s[k + 'M'] ?? '–'} kg${partDelta(s, prev, k + 'M', false)}</b><b>${s[k + 'F'] ?? '–'} kg${partDelta(s, prev, k + 'F', true)}</b>`).join('')}</div>
+    ${prev ? `<div class="muted small" style="margin-top:6px">Change since ${fmtDay(prev.date, { day: 'numeric', month: 'short' })}. Green = better (more muscle, less fat).</div>` : ''}` : '';
+// the scan just before this one (for "since last time")
+const scanBefore = s => scansSorted().filter(x => x.date < s.date).at(-1);
 let scanTrend = 'fatPct';
 function scanSection() {
   const all = scansSorted(), last = all.at(-1), prev = all.at(-2);
@@ -2332,16 +2388,16 @@ function scanSection() {
     return ` <span class="small" style="color:${good === null ? 'var(--muted)' : good ? 'var(--accent)' : 'var(--coral)'}">${d > 0 ? '▲ +' : '▼ '}${d}</span>`;
   };
   const tile = k => last[k] == null ? '' : `<div class="stat"><div class="v" style="font-size:22px">${last[k]}<span class="muted" style="font-size:13px"> ${scanLabel(k)[2]}</span></div><div class="l">${scanLabel(k)[1]}${change(k)}</div></div>`;
-  const trendPts = all.filter(s => s[scanTrend] != null);
+  const trendPts = all.filter(s => scanVal(s, scanTrend) != null);
   return `
     <h2>🧍 Body scan <span class="muted">· ${fmtDay(last.date, { day: 'numeric', month: 'short' })} · ${agoText(last.date)}</span></h2>
     <div class="stats">${['fatPct', 'musclePct', 'weight'].map(tile).join('')}</div>
     <div class="stats" style="margin-top:8px">${['fatMass', 'visceral', 'bodyAge', 'bmi', 'bmr', 'whr'].map(tile).join('')}</div>
     ${prev ? `<div class="muted small" style="margin-top:6px">Arrows compare with your previous scan (${fmtDay(prev.date, { day: 'numeric', month: 'short' })}). Green = better.</div>` : ''}
-    <div class="card" style="margin-top:10px">${partsTable(last) || '<div class="muted small">No body part numbers in this scan.</div>'}</div>
+    <div class="card" style="margin-top:10px">${partsTable(last, prev) || '<div class="muted small">No body part numbers in this scan.</div>'}</div>
     <div class="row" style="margin-top:10px"><button class="btn primary sm" data-act="add-scan">+ Upload scan</button><button class="btn sm" data-act="scan-detail" data-id="${last.id}">View details</button></div>
-    ${all.length > 1 ? `<div class="seg grid4 glass" style="margin-top:14px">${SCAN_TRENDS.map(k => `<button class="${k === scanTrend ? 'on' : ''}" data-act="scan-trend" data-k="${k}">${{ fatPct: 'Fat %', musclePct: 'Muscle %', fatMass: 'Fat kg', visceral: 'Visceral', bmi: 'BMI', bmr: 'BMR', bodyAge: 'Body age', weight: 'Weight' }[k]}</button>`).join('')}</div>
-      <div class="card" style="margin-top:10px">${trendPts.length ? chart(trendPts.map(s => ({ x: s.date, y: s[scanTrend] })), scanLabel(scanTrend)[2], { time: true }) : '<div class="empty">No values for this yet.</div>'}</div>` : ''}
+    ${all.length > 1 ? `<div class="seg grid4 glass" style="margin-top:14px">${SCAN_TRENDS.map(k => `<button class="${k === scanTrend ? 'on' : ''}" data-act="scan-trend" data-k="${k}">${{ fatPct: 'Fat %', musclePct: 'Muscle %', fatMass: 'Fat kg', visceral: 'Visceral', bmi: 'BMI', bmr: 'BMR', bodyAge: 'Body age', weight: 'Weight', armsM: 'Arms 💪', legsM: 'Legs 💪', torsoM: 'Torso 💪' }[k]}</button>`).join('')}</div>
+      <div class="card" style="margin-top:10px">${PART_TRENDS[scanTrend] ? `<div class="muted small" style="margin-bottom:6px">${PART_TRENDS[scanTrend][0]} muscle (kg)</div>` : ''}${trendPts.length ? chart(trendPts.map(s => ({ x: s.date, y: scanVal(s, scanTrend) })), PART_TRENDS[scanTrend] ? 'kg' : scanLabel(scanTrend)[2], { time: true }) : '<div class="empty">No values for this yet.</div>'}</div>` : ''}
     <div class="stack" style="margin-top:10px">${all.slice().reverse().slice(0, 12).map(s => `<button class="card hist-row" data-act="scan-detail" data-id="${s.id}">
         <div class="row between"><b>${fmtDay(s.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</b><span class="chev">›</span></div>
         <div class="muted small" style="margin-top:2px">${[s.fatPct != null && `Fat ${s.fatPct}%`, s.musclePct != null && `Muscle ${s.musclePct}%`, s.weight != null && `${s.weight} kg`].filter(Boolean).join(' · ')}</div>
@@ -2820,7 +2876,9 @@ function startWorkout(planId, opts = {}) {
   const home = !!p.modes && planMode(p) === 'alt';
   // home workouts always use dumbbells: ask which weight you use today, every time, before starting
   // (asked before anything else, so Cancel leaves an unfinished workout untouched)
-  if (home && !opts.edit && !opts.dbOk) { dumbbellSheet(() => startWorkout(planId, { ...opts, dbOk: true }), { start: true, name: p.homeName }); return; }
+  if (home && !opts.edit && !opts.dbOk) { dumbbellSheet(noMat => startWorkout(planId, { ...opts, dbOk: true, noMat }), { start: true, name: p.homeName }); return; }
+  // Core is all floor work: ask about the mat first (Core has no gym / home switch)
+  if (p.id === 'core' && !opts.edit && opts.noMat === undefined) { matSheet(noMat => startWorkout(planId, { ...opts, noMat })); return; }
   if (db.active) {
     const other = planById(db.active.planId).name;
     if (!confirm(`Your ${other} workout isn’t finished.\n\nDiscard it and start ${planById(planId).name}?`)) { location.hash = '#/workout'; return; }
@@ -2829,7 +2887,9 @@ function startWorkout(planId, opts = {}) {
   const emptyRow = e => (isRun(e) ? { d: '', m: '', done: false } : isCardio(e) ? { m: '', v: '', i: '', done: false } : isHold(e) ? { w: '', t: '', done: false } : { w: '', r: '', done: false });
   const exercises = p.exercises.map(slot => {
     const saved = opts.edit?.exercises.find(x => slotOf(p, x.exId) === slot);
-    const e = saved ? findEx(saved.exId) : chosen(slot);
+    // no mat: floor exercises become their standing or hands-only version
+    let e = saved ? findEx(saved.exId) : chosen(slot);
+    if (!saved && opts.noMat && e.matFree) e = e.matFree;
     const sets = saved?.sets.length ? saved.sets.map(s => ({ ...s, done: true })) : [...Array(Math.max(1, parseInt(ex(e).sets) || 3))].map(() => emptyRow(e));
     // holds keep the goal they started with, so finishing can tell if you beat it
     const goal = isHold(e) ? saved?.goal || holdGoal(e.id, opts.edit?.id).goal : 0;
@@ -2839,7 +2899,7 @@ function startWorkout(planId, opts = {}) {
   });
   // editing an old workout: keep exercises that have since left the class (like the grip moves in Back Day)
   for (const x of opts.edit?.exercises || []) if (!slotOf(p, x.exId) && x.sets.length) exercises.push({ exId: x.exId, sets: x.sets.map(s => ({ ...s, done: true })), ...(x.goal ? { goal: x.goal } : {}), ...(x.mt ? { mt: x.mt } : {}) });
-  db.active = { planId, date, start: opts.edit?.start || Date.now(), exercises, ...(home ? { home } : {}), ...(opts.edit ? { editId: opts.edit.id } : {}) };
+  db.active = { planId, date, start: opts.edit?.start || Date.now(), exercises, ...(home ? { home } : {}), ...(opts.noMat || opts.edit?.noMat ? { noMat: true } : {}), ...(opts.edit ? { editId: opts.edit.id } : {}) };
   db.planned = db.planned.filter(x => !(x.date === date && x.planId === planId));
   save();
   location.hash = '#/workout';
@@ -2881,7 +2941,7 @@ function finishWorkout() {
   // live workouts are timed; ones typed in afterwards keep their old time (or none)
   const duration = isLive(a) ? Math.round((Date.now() - a.start) / 1000) : (old?.duration || 0);
   const s = { id: old?.id || uid(), planId: a.planId, date: a.date, start: a.start, duration, exercises, ...(home ? { home } : {}),
-    ...(a.warm === 'done' || old?.warmup ? { warmup: true } : {}), ...(old?.cooldown ? { cooldown: true } : {}) };
+    ...(a.warm === 'done' || old?.warmup ? { warmup: true } : {}), ...(old?.cooldown ? { cooldown: true } : {}), ...(a.noMat ? { noMat: true } : {}) };
   if (old) db.sessions = db.sessions.map(x => (x.id === old.id ? s : x)); // replaces it, and drops "marked as done"
   else db.sessions.push(s);
   const live = isLive(a);
@@ -2905,7 +2965,7 @@ function finishWorkout() {
     ${freshBadges.length ? `<div class="card new-badges" style="margin-top:12px"><div class="eyebrow" style="color:var(--accent)">🏅 New badge${freshBadges.length > 1 ? 's' : ''} unlocked!</div>${freshBadges.map(b => `<div class="row" style="margin-top:8px"><span style="font-size:30px">${b.emoji}</span><span><b>${esc(b.name)}</b><br><span class="muted small">${esc(b.how)}</span></span></div>`).join('')}</div>` : ''}
     ${prs.length ? `<h2>New records 🏆</h2><div class="card stack small">${prs.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : ''}
     ${goals.length ? `<h2>Next time</h2><div class="card stack small">${goals.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : ''}
-    ${live ? `<button class="btn block" style="margin-top:16px" data-act="cool-start" data-id="${s.id}">🧘 Cool-down stretch · ~${routineMins(routine(s.planId, 'cool'))} min</button>` : ''}
+    ${live ? `<button class="btn block" style="margin-top:16px" data-act="cool-start" data-id="${s.id}">🧘 Cool-down stretch · ~${routineMins(routine(s.planId, 'cool', s.noMat))} min</button>` : ''}
     <div class="row" style="margin-top:${live ? 10 : 16}px"><button class="btn" style="flex:1" data-act="share-workout" data-id="${s.id}">📤 Share</button><button class="btn primary" style="flex:1" data-close>Nice</button></div>`);
 }
 
@@ -3297,7 +3357,7 @@ document.addEventListener('click', e => {
       // keeps the numbers you already typed, and remembers the choice for next time
       const we = a.exercises[b.dataset.i], slot = slotFor(planById(a.planId), we.exId);
       we.exId = b.dataset.to; delete we.mt;
-      if (slotOf(planById(a.planId), we.exId)) pickOption(slot, we.exId);
+      if (options(slot).some(o => o.id === we.exId)) pickOption(slot, we.exId);
       if (isMachine(findEx(we.exId))) { const l = lastExFor(we.exId); if (l?.mt) we.mt = l.mt; } // start on the machine you used last time
       save(); render();
       break;
@@ -3332,12 +3392,12 @@ document.addEventListener('click', e => {
       });
       break;
     }
-    case 'warm-start': startGuide('warm', a.planId, () => { if (db.active) { db.active.warm = 'done'; save(); render(); } }); break;
+    case 'warm-start': startGuide('warm', a.planId, () => { if (db.active) { db.active.warm = 'done'; save(); render(); } }, a.noMat); break;
     case 'warm-skip': a.warm = 'skipped'; save(); render(); break;
     case 'cool-start': {
       const id = b.dataset.id, s = db.sessions.find(x => x.id === id);
       document.querySelectorAll('.overlay').forEach(o => o.remove());
-      if (s) startGuide('cool', s.planId, () => { const x = db.sessions.find(y => y.id === id); if (x) { x.cooldown = true; save(); render(); toast('🧘 Cool-down saved. Great job!', null, 3000); } });
+      if (s) startGuide('cool', s.planId, () => { const x = db.sessions.find(y => y.id === id); if (x) { x.cooldown = true; save(); render(); toast('🧘 Cool-down saved. Great job!', null, 3000); } }, s.noMat);
       break;
     }
     case 'guide-preview': startGuide(b.dataset.kind, b.dataset.plan); break;
